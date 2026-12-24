@@ -1,0 +1,22 @@
+{
+  "name": "dsh-orchestrator",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.19.1",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "lint": "node_modules/.bin/biome lint .",
+    "typecheck": "node_modules/.bin/tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-reporter=tap tests/toolchain/unit.test.mjs",
+    "test:integration": "node --test --test-reporter=tap tests/toolchain/integration.test.mjs"
+  }
+}
