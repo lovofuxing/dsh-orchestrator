@@ -1,0 +1,4341 @@
+{
+  "description": "合成测试集，非接口报文。每个 frames[name] 是单帧。不同分支独立运行，时间及身份均为虚构。",
+  "frames": {
+    "deny": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "unavailable"
+    },
+    "empty": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "empty",
+      "epoch": "viewEmpty",
+      "seq": 1,
+      "asOf": "2026-01-10T01:01:00Z"
+    },
+    "wait": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 2,
+      "asOf": "2026-01-10T01:02:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "需求定型",
+        "dispatch": "open",
+        "writers": "none",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "system",
+          "reason": "return_pending",
+          "summary": "原主笔待续接",
+          "impact": "问题 Q1",
+          "condition": "核实原绑定、写域与整改授权"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "returned",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "pending",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "new",
+            "receipt": "matched"
+          },
+          "reason": "待核原绑定，尚未发送修订"
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "returned",
+          "round": 0,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "lost": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 3,
+      "asOf": "2026-01-10T01:03:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "blocked",
+        "stage": "需求定型",
+        "dispatch": "frozen",
+        "writers": "none",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "operator",
+          "reason": "binding_lost",
+          "summary": "无法核实原作者会话，修订未投递",
+          "impact": "Q1 修订",
+          "condition": "核实原绑定与历史连续性，不能改派"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "blocked",
+          "updatedAt": "2026-01-10T01:03:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "lost",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "new",
+            "receipt": "matched"
+          },
+          "reason": "原会话历史失证"
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "returned",
+          "round": 0,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "repair": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 4,
+      "asOf": "2026-01-10T01:04:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "需求定型",
+        "dispatch": "open",
+        "writers": "active",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "reviewer",
+          "reason": "normal",
+          "summary": "提交新版后由原质询人复核",
+          "impact": "本次规格交付",
+          "condition": "同版证据核验通过"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "running",
+          "updatedAt": "2026-01-10T01:04:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "in_flight",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "recheck": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 5,
+      "asOf": "2026-01-10T01:05:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "需求定型",
+        "dispatch": "open",
+        "writers": "stopped",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v2",
+        "next": {
+          "by": "reviewer",
+          "reason": "revalidate",
+          "summary": "原质询人待复核 v2",
+          "impact": "本次规格交付",
+          "condition": "同版证据核验通过"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:05:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "accepted",
+            "sessionPolicy": "resume",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "recheck",
+          "updatedAt": "2026-01-10T01:05:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "acritic2",
+            "number": 2,
+            "state": "pending",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "rechecking",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核",
+          "candidateVersion": "v2"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        },
+        {
+          "id": "docB",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v2",
+          "label": "已交 v2，不代表已通过",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor2"
+        },
+        {
+          "id": "checkA",
+          "kind": "independent",
+          "state": "invalid",
+          "version": "v1",
+          "label": "v1 核查不能作为 v2 结论",
+          "sourceNode": "critic",
+          "sourceAttempt": "acritic1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt5",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "kind": "submitted",
+          "summary": "已提交 v2，Q1 尚未关闭",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "shaped": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 7,
+      "asOf": "2026-01-10T01:07:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "需求定型达标，规格待编写",
+        "dispatch": "open",
+        "writers": "stopped",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v2",
+        "next": {
+          "by": "owner",
+          "reason": "normal",
+          "summary": "下一步由规格主笔编写",
+          "impact": "本次规格交付",
+          "condition": "同版证据核验通过"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        },
+        {
+          "id": "R-203",
+          "name": "规格主笔"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:05:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "accepted",
+            "sessionPolicy": "resume",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:06:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "acritic2",
+            "number": 2,
+            "state": "accepted",
+            "sessionPolicy": "resume",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:07:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "GPT 示例",
+            "family": "GPT"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "achecker1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "writer",
+          "ticketRef": "ticketA",
+          "flowRef": "f202_ticketA",
+          "flow": "F-202",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-203",
+          "title": "规格主笔 · 订单筛选",
+          "state": "ready",
+          "updatedAt": "2026-01-10T01:07:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "closed",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核",
+          "candidateVersion": "v2"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        },
+        {
+          "id": "docB",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v2",
+          "label": "已交 v2，不代表已通过",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor2"
+        },
+        {
+          "id": "checkA",
+          "kind": "independent",
+          "state": "invalid",
+          "version": "v1",
+          "label": "v1 核查不能作为 v2 结论",
+          "sourceNode": "critic",
+          "sourceAttempt": "acritic1"
+        },
+        {
+          "id": "checkB",
+          "kind": "independent",
+          "state": "valid",
+          "version": "v2",
+          "label": "定型核验通过",
+          "sourceNode": "checker",
+          "sourceAttempt": "achecker1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt5",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "kind": "submitted",
+          "summary": "已提交 v2，Q1 尚未关闭",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "delivered": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 10,
+      "asOf": "2026-01-10T01:10:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "completed",
+        "stage": "规格已交回",
+        "dispatch": "closed",
+        "writers": "stopped",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "delivered",
+        "version": "spec2",
+        "next": {
+          "by": "none",
+          "reason": "finished",
+          "summary": "本次交付已结束。"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        },
+        {
+          "id": "R-203",
+          "name": "规格主笔"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:05:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "accepted",
+            "sessionPolicy": "resume",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:06:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "acritic2",
+            "number": 2,
+            "state": "accepted",
+            "sessionPolicy": "resume",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:07:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "GPT 示例",
+            "family": "GPT"
+          },
+          "version": "v2",
+          "attempt": {
+            "id": "achecker1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "writer",
+          "ticketRef": "ticketA",
+          "flowRef": "f202_ticketA",
+          "flow": "F-202",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-203",
+          "title": "规格主笔 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:08:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "spec2",
+          "attempt": {
+            "id": "awriter1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "inherit",
+            "receipt": "matched",
+            "from": "author"
+          }
+        },
+        {
+          "id": "verify",
+          "ticketRef": "ticketA",
+          "flowRef": "f202_ticketA",
+          "flow": "F-202",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:09:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "spec2",
+          "attempt": {
+            "id": "averify1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "closed",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核",
+          "candidateVersion": "v2"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        },
+        {
+          "id": "docB",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v2",
+          "label": "已交 v2，不代表已通过",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor2"
+        },
+        {
+          "id": "checkA",
+          "kind": "independent",
+          "state": "invalid",
+          "version": "v1",
+          "label": "v1 核查不能作为 v2 结论",
+          "sourceNode": "critic",
+          "sourceAttempt": "acritic1"
+        },
+        {
+          "id": "checkB",
+          "kind": "independent",
+          "state": "valid",
+          "version": "v2",
+          "label": "定型核验通过",
+          "sourceNode": "checker",
+          "sourceAttempt": "achecker1"
+        },
+        {
+          "id": "specDoc",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "spec2",
+          "label": "订单筛选规格",
+          "sourceNode": "writer",
+          "sourceAttempt": "awriter1",
+          "linkRef": "viewArtifact2"
+        },
+        {
+          "id": "specReview",
+          "kind": "independent",
+          "state": "valid",
+          "version": "spec2",
+          "label": "已核实本版规格",
+          "sourceNode": "verify",
+          "sourceAttempt": "averify1"
+        },
+        {
+          "id": "specReceipt",
+          "kind": "receipt",
+          "state": "valid",
+          "version": "spec2",
+          "label": "规格回执已核",
+          "sourceNode": "writer",
+          "sourceAttempt": "awriter1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt10",
+          "occurredAt": "2026-01-10T01:10:00Z",
+          "kind": "delivered",
+          "summary": "规格已交回原对话，未开发"
+        },
+        {
+          "id": "evt5",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "kind": "submitted",
+          "summary": "已提交 v2，Q1 尚未关闭",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "stopping": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 5,
+      "asOf": "2026-01-10T01:05:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "blocked",
+        "stage": "需求定型",
+        "dispatch": "frozen",
+        "writers": "stop_requested",
+        "effects": "unknown",
+        "settlement": "pending",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "system",
+          "reason": "stop_pending",
+          "summary": "已停派，等待写入停止证据",
+          "impact": "原主笔写域",
+          "condition": "全部写者停写且影响已核清"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "running",
+          "updatedAt": "2026-01-10T01:04:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "in_flight",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evtStop",
+          "kind": "stop_requested",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "summary": "暂停请求已收到，不表示停止成功"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "paused": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 6,
+      "asOf": "2026-01-10T01:06:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "paused",
+        "stage": "需求定型",
+        "dispatch": "frozen",
+        "writers": "stopped",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "user",
+          "reason": "decision",
+          "summary": "已暂停，等待明确恢复",
+          "impact": "本次规格",
+          "condition": "明确恢复并重核权限与原绑定"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "blocked",
+          "updatedAt": "2026-01-10T01:06:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "stopped",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          },
+          "reason": "用户叫停，已证实停写"
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        },
+        {
+          "id": "stopA",
+          "kind": "stop",
+          "state": "valid",
+          "version": "v1",
+          "label": "原写者已停止",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor2"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt6",
+          "kind": "stopped",
+          "occurredAt": "2026-01-10T01:06:00Z",
+          "summary": "已核实原写域停写"
+        },
+        {
+          "id": "evtStop",
+          "kind": "stop_requested",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "summary": "暂停请求已收到，不表示停止成功"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "resumed": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 8,
+      "asOf": "2026-01-10T01:08:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "需求定型",
+        "dispatch": "open",
+        "writers": "active",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "owner",
+          "reason": "normal",
+          "summary": "用户明确恢复后重核，通过后原作者续接",
+          "impact": "本次规格交付",
+          "condition": "同版证据核验通过"
+        },
+        "recovery": {
+          "verifiedAt": "2026-01-10T01:08:00Z",
+          "proofRef": "recoverA"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "running",
+          "updatedAt": "2026-01-10T01:08:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor3",
+            "number": 3,
+            "state": "in_flight",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        },
+        {
+          "id": "stopA",
+          "kind": "stop",
+          "state": "valid",
+          "version": "v1",
+          "label": "原写者已停止",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor2"
+        },
+        {
+          "id": "recoverA",
+          "kind": "recovery",
+          "state": "valid",
+          "version": "v1",
+          "label": "已核实用户恢复授权与原绑定"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt8",
+          "kind": "recovered",
+          "occurredAt": "2026-01-10T01:08:00Z",
+          "summary": "原责任实例尝试 3，仍为第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor3"
+        },
+        {
+          "id": "evt6",
+          "kind": "stopped",
+          "occurredAt": "2026-01-10T01:06:00Z",
+          "summary": "已核实原写域停写"
+        },
+        {
+          "id": "evtStop",
+          "kind": "stop_requested",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "summary": "暂停请求已收到，不表示停止成功"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "pending": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 6,
+      "asOf": "2026-01-10T01:06:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "blocked",
+        "stage": "需求定型",
+        "dispatch": "frozen",
+        "writers": "unknown",
+        "effects": "unknown",
+        "settlement": "reconcile",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "operator",
+          "reason": "reconcile",
+          "summary": "结果待核，不重复投递",
+          "impact": "初稿及 Q1",
+          "condition": "查原回执与副作用"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "receipt_pending",
+          "updatedAt": "2026-01-10T01:06:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "settling",
+            "sessionPolicy": "resume",
+            "receipt": "unknown"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "parallel": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewB",
+      "seq": 3,
+      "asOf": "2026-01-10T01:03:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runB",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单界面",
+        "goal": "feature",
+        "target": "实现并验收",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "前端实现",
+        "dispatch": "open",
+        "writers": "active",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "b1",
+        "next": {
+          "by": "operator",
+          "reason": "dependency",
+          "summary": "有一项任务等待写域释放",
+          "impact": "票 B",
+          "condition": "先证实停写再申请写域"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-401",
+          "name": "前端实现"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "frontA",
+          "ticketRef": "ticketA",
+          "flowRef": "f401_ticketA",
+          "flow": "F-401",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-401",
+          "title": "前端实现 · 订单筛选",
+          "state": "running",
+          "updatedAt": "2026-01-10T01:03:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "b1",
+          "attempt": {
+            "id": "afrontA1",
+            "number": 1,
+            "state": "in_flight",
+            "sessionPolicy": "new",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "frontB",
+          "ticketRef": "ticketB",
+          "flowRef": "f401_ticketB",
+          "flow": "F-401",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-401",
+          "title": "前端实现 · 订单筛选",
+          "state": "blocked",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          },
+          "version": "b1",
+          "reason": "相邻任务写域尚未释放"
+        }
+      ],
+      "issues": [],
+      "evidence": [],
+      "acceptance": [],
+      "events": []
+    },
+    "partial": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewC",
+      "seq": 12,
+      "asOf": "2026-01-10T01:12:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runC",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单界面",
+        "goal": "feature",
+        "target": "实现并验收",
+        "planRevision": "plan1",
+        "state": "waiting_user",
+        "stage": "逐项验收",
+        "dispatch": "frozen",
+        "writers": "stopped",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "b2",
+        "next": {
+          "by": "user",
+          "reason": "dispute",
+          "summary": "1 项接受、1 项拒收，待确认处理范围",
+          "impact": "清空条件",
+          "condition": "同版复测后按项决定"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "inspect",
+          "ticketRef": "ticketA",
+          "flowRef": "f502_ticketA",
+          "flow": "F-502",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "blocked",
+          "updatedAt": "2026-01-10T01:12:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          },
+          "version": "b2",
+          "reason": "用户拒收清空条件"
+        }
+      ],
+      "issues": [],
+      "evidence": [
+        {
+          "id": "userA",
+          "kind": "user",
+          "state": "valid",
+          "version": "b2",
+          "label": "用户已接受筛选"
+        },
+        {
+          "id": "userB",
+          "kind": "user",
+          "state": "valid",
+          "version": "b2",
+          "label": "用户确认清空有偏差"
+        }
+      ],
+      "acceptance": [
+        {
+          "id": "acA",
+          "label": "按状态筛选",
+          "version": "b2",
+          "state": "accepted",
+          "proofRef": "userA"
+        },
+        {
+          "id": "acB",
+          "label": "清空返回第一页",
+          "version": "b2",
+          "state": "rejected",
+          "proofRef": "userB"
+        }
+      ],
+      "events": []
+    },
+    "diag": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewD",
+      "seq": 4,
+      "asOf": "2026-01-10T01:04:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runD",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "清空后空白",
+        "goal": "diagnosis",
+        "target": "仅诊断，不修改项目",
+        "planRevision": "plan1",
+        "state": "diagnosed",
+        "stage": "诊断完成",
+        "dispatch": "closed",
+        "writers": "none",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "delivered",
+        "version": "d1",
+        "next": {
+          "by": "none",
+          "reason": "finished",
+          "summary": "本次交付已结束。"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-403",
+          "name": "缺陷诊断"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "diag",
+          "ticketRef": "ticketA",
+          "flowRef": "f402_ticketA",
+          "flow": "F-402",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-403",
+          "title": "缺陷诊断 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:04:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "d1",
+          "attempt": {
+            "id": "adiag1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "new",
+            "receipt": "matched"
+          }
+        }
+      ],
+      "issues": [],
+      "evidence": [
+        {
+          "id": "diagNote",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "d1",
+          "label": "复现报告，未修复",
+          "sourceNode": "diag",
+          "sourceAttempt": "adiag1"
+        },
+        {
+          "id": "diagR",
+          "kind": "receipt",
+          "state": "valid",
+          "version": "d1",
+          "label": "诊断回执已核实",
+          "sourceNode": "diag",
+          "sourceAttempt": "adiag1"
+        }
+      ],
+      "acceptance": [],
+      "events": []
+    },
+    "cancel": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 7,
+      "asOf": "2026-01-10T01:07:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "cancelling",
+        "stage": "需求定型",
+        "dispatch": "frozen",
+        "writers": "stop_requested",
+        "effects": "unknown",
+        "settlement": "pending",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "operator",
+          "reason": "stop_pending",
+          "summary": "正在核实取消影响",
+          "impact": "原写域",
+          "condition": "停写及残留已核实"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "running",
+          "updatedAt": "2026-01-10T01:04:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "in_flight",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evtStop",
+          "kind": "stop_requested",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "summary": "暂停请求已收到，不表示停止成功"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "cancelled": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 9,
+      "asOf": "2026-01-10T01:09:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "cancelled",
+        "stage": "用户取消该目标",
+        "dispatch": "closed",
+        "writers": "stopped",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "withheld",
+        "version": "v1",
+        "next": {
+          "by": "none",
+          "reason": "finished",
+          "summary": "目标已取消，原问题保留"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "blocked",
+          "updatedAt": "2026-01-10T01:06:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "stopped",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          },
+          "reason": "取消后保留停止记录"
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        },
+        {
+          "id": "stopA",
+          "kind": "stop",
+          "state": "valid",
+          "version": "v1",
+          "label": "原写者已停止",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor2"
+        },
+        {
+          "id": "impactA",
+          "kind": "impact",
+          "state": "valid",
+          "version": "v1",
+          "label": "停写及残余影响已确认"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt9",
+          "kind": "decided",
+          "occurredAt": "2026-01-10T01:09:00Z",
+          "summary": "本轮仅取消，不宣告业务已回滚"
+        },
+        {
+          "id": "evt6",
+          "kind": "stopped",
+          "occurredAt": "2026-01-10T01:06:00Z",
+          "summary": "已核实原写域停写"
+        },
+        {
+          "id": "evtStop",
+          "kind": "stop_requested",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "summary": "暂停请求已收到，不表示停止成功"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "conflict": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 4,
+      "asOf": "2026-01-10T01:04:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "同版本不同内容",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "需求定型",
+        "dispatch": "open",
+        "writers": "active",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "reviewer",
+          "reason": "normal",
+          "summary": "提交新版后由原质询人复核",
+          "impact": "本次规格交付",
+          "condition": "同版证据核验通过"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "running",
+          "updatedAt": "2026-01-10T01:04:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "in_flight",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "other": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "otherView",
+      "seq": 5,
+      "asOf": "2026-01-10T01:05:00Z",
+      "scope": {
+        "botRef": "botOther",
+        "botName": "另一演示助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatOther",
+        "runRef": "runOther",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "running",
+        "stage": "需求定型",
+        "dispatch": "open",
+        "writers": "active",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v1",
+        "next": {
+          "by": "reviewer",
+          "reason": "normal",
+          "summary": "提交新版后由原质询人复核",
+          "impact": "本次规格交付",
+          "condition": "同版证据核验通过"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "running",
+          "updatedAt": "2026-01-10T01:04:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "aauthor2",
+            "number": 2,
+            "state": "in_flight",
+            "sessionPolicy": "resume",
+            "receipt": "none"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "not_required",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v1",
+          "attempt": {
+            "id": "acritic1",
+            "number": 1,
+            "state": "accepted",
+            "sessionPolicy": "isolated",
+            "receipt": "matched"
+          },
+          "reason": "等待作者提交新版"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "repairing",
+          "round": 1,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "plan": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 1,
+      "asOf": "2026-01-10T01:01:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "plan_pending",
+        "stage": "计划待确认",
+        "dispatch": "frozen",
+        "writers": "none",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "not_due",
+        "next": {
+          "by": "user",
+          "reason": "decision",
+          "summary": "仅在原对话确认范围",
+          "impact": "本次规格交付",
+          "condition": "同版证据核验通过"
+        }
+      },
+      "roles": [],
+      "nodes": [],
+      "issues": [],
+      "evidence": [],
+      "acceptance": [],
+      "events": []
+    },
+    "escalated": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewA",
+      "seq": 12,
+      "asOf": "2026-01-10T01:12:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "订单状态筛选",
+        "goal": "spec",
+        "target": "只交规格，不开发",
+        "planRevision": "plan1",
+        "state": "waiting_user",
+        "stage": "需求定型",
+        "dispatch": "frozen",
+        "writers": "stopped",
+        "effects": "clear",
+        "settlement": "settled",
+        "delivery": "pending",
+        "version": "v3",
+        "next": {
+          "by": "user",
+          "reason": "escalation",
+          "summary": "两轮整改未结，等待裁定",
+          "impact": "Q1 阻塞定型",
+          "condition": "用户决定范围与处置方式"
+        }
+      },
+      "roles": [
+        {
+          "id": "R-201",
+          "name": "需求主笔"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "author",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N10",
+          "shard": "main",
+          "role": "R-201",
+          "title": "需求主笔 · 订单筛选",
+          "state": "met",
+          "updatedAt": "2026-01-10T01:11:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "claude",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Claude 示例",
+            "family": "Claude"
+          },
+          "version": "v3",
+          "attempt": {
+            "id": "aauthor3",
+            "number": 3,
+            "state": "accepted",
+            "sessionPolicy": "resume",
+            "receipt": "matched"
+          }
+        },
+        {
+          "id": "critic",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N20",
+          "shard": "main",
+          "role": "R-202",
+          "title": "独立质询 · 订单筛选",
+          "state": "blocked",
+          "updatedAt": "2026-01-10T01:12:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "opencode",
+            "qualification": "verified",
+            "continuity": "verified",
+            "model": "Other-A 示例",
+            "family": "Other-A"
+          },
+          "version": "v3",
+          "attempt": {
+            "id": "acritic3",
+            "number": 3,
+            "state": "accepted",
+            "sessionPolicy": "resume",
+            "receipt": "matched"
+          },
+          "reason": "第二轮复审仍有问题，不能开第三轮"
+        },
+        {
+          "id": "checker",
+          "ticketRef": "ticketA",
+          "flowRef": "f201_ticketA",
+          "flow": "F-201",
+          "flowRevision": "r1",
+          "step": "N30",
+          "shard": "main",
+          "role": "R-501",
+          "title": "独立核验 · 订单筛选",
+          "state": "dependency",
+          "updatedAt": "2026-01-10T01:02:00Z",
+          "binding": {
+            "policy": "client_default",
+            "client": "codex",
+            "qualification": "unknown",
+            "continuity": "not_required"
+          }
+        }
+      ],
+      "issues": [
+        {
+          "id": "issueA",
+          "key": "Q1",
+          "owner": "author",
+          "raisedBy": "critic",
+          "baseVersion": "v1",
+          "state": "escalated",
+          "round": 2,
+          "summary": "清空筛选后页码规则遗漏",
+          "condition": "v2 明确回到第一页并由原质询席复核",
+          "candidateVersion": "v3"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "docA",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v1",
+          "label": "需求草案 v1",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor1"
+        },
+        {
+          "id": "docB",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v2",
+          "label": "已交 v2，不代表已通过",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor2"
+        },
+        {
+          "id": "checkA",
+          "kind": "independent",
+          "state": "invalid",
+          "version": "v1",
+          "label": "v1 核查不能作为 v2 结论",
+          "sourceNode": "critic",
+          "sourceAttempt": "acritic1"
+        },
+        {
+          "id": "docC",
+          "kind": "artifact",
+          "state": "valid",
+          "version": "v3",
+          "label": "第二次修订",
+          "sourceNode": "author",
+          "sourceAttempt": "aauthor3"
+        }
+      ],
+      "acceptance": [],
+      "events": [
+        {
+          "id": "evt12",
+          "occurredAt": "2026-01-10T01:12:00Z",
+          "kind": "blocked",
+          "summary": "同源问题两轮未关，已升级"
+        },
+        {
+          "id": "evt5",
+          "occurredAt": "2026-01-10T01:05:00Z",
+          "kind": "submitted",
+          "summary": "已提交 v2，Q1 尚未关闭",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt4",
+          "occurredAt": "2026-01-10T01:04:00Z",
+          "kind": "resumed",
+          "summary": "原主笔开始尝试 2，Q1 第 1 轮整改",
+          "nodeRef": "author",
+          "attemptRef": "aauthor2"
+        },
+        {
+          "id": "evt2",
+          "occurredAt": "2026-01-10T01:02:00Z",
+          "kind": "returned",
+          "summary": "Q1 退原主笔，待核原会话",
+          "nodeRef": "author",
+          "attemptRef": "aauthor1"
+        }
+      ]
+    },
+    "effects": {
+      "contract": "dsh-office/1.0-draft.1",
+      "kind": "snapshot",
+      "epoch": "viewE",
+      "seq": 9,
+      "asOf": "2026-01-10T01:09:00Z",
+      "scope": {
+        "botRef": "botA",
+        "botName": "演示研发助手",
+        "projectRef": "projectDemo",
+        "projectName": "订单演示",
+        "conversationRef": "chatA",
+        "runRef": "runE",
+        "configRevision": "cfg3"
+      },
+      "run": {
+        "title": "部分执行后的影响核查",
+        "goal": "other",
+        "target": "只核对影响，等待业务裁定",
+        "planRevision": "plan1",
+        "state": "blocked",
+        "stage": "待对账",
+        "dispatch": "frozen",
+        "writers": "stopped",
+        "effects": "unknown",
+        "settlement": "reconcile",
+        "delivery": "withheld",
+        "version": "c1",
+        "next": {
+          "by": "user",
+          "reason": "risk",
+          "summary": "业务处理结果未明，请在原对话决定",
+          "impact": "受影响条目",
+          "condition": "责任席逐项核清影响及补偿条件"
+        },
+        "impacts": [
+          {
+            "id": "biz",
+            "track": "business",
+            "phase": "unknown",
+            "summary": "原业务结果未核清，不声明已撤销",
+            "condition": "核对正式记录与未结残差"
+          },
+          {
+            "id": "fix",
+            "track": "rework",
+            "phase": "blocked",
+            "summary": "原责任席待澄清，不能自动改写",
+            "condition": "归属及整改授权明确"
+          },
+          {
+            "id": "sys",
+            "track": "recovery",
+            "phase": "verified",
+            "summary": "系统读取已恢复，不代表业务恢复",
+            "condition": "恢复原读取通道",
+            "proofRef": "channelOK"
+          }
+        ]
+      },
+      "roles": [],
+      "nodes": [],
+      "issues": [],
+      "evidence": [
+        {
+          "id": "channelOK",
+          "kind": "recovery",
+          "state": "valid",
+          "version": "c1",
+          "label": "原读取通道恢复的核验记录"
+        }
+      ],
+      "acceptance": [],
+      "events": []
+    }
+  },
+  "negative": [
+    {
+      "id": "N01",
+      "caseName": "不可用帧夹带范围",
+      "base": "deny",
+      "path": "scope",
+      "value": {},
+      "expect": "shape"
+    },
+    {
+      "id": "N02",
+      "caseName": "空结果夹带业务集合",
+      "base": "empty",
+      "path": "nodes",
+      "value": [],
+      "expect": "shape"
+    },
+    {
+      "id": "N03",
+      "caseName": "未协商版本",
+      "base": "repair",
+      "path": "contract",
+      "value": "dsh-office/2",
+      "expect": "shape"
+    },
+    {
+      "id": "N04",
+      "caseName": "序号从零开始",
+      "base": "wait",
+      "path": "seq",
+      "value": 0,
+      "expect": "shape"
+    },
+    {
+      "id": "N05",
+      "caseName": "空引用",
+      "base": "repair",
+      "path": "scope.conversationRef",
+      "value": null,
+      "expect": "shape"
+    },
+    {
+      "id": "N06",
+      "caseName": "原会话号字段",
+      "base": "repair",
+      "path": "nodes.0.binding.sessionId",
+      "value": "forbidden",
+      "expect": "shape"
+    },
+    {
+      "id": "N07",
+      "caseName": "注入控制字段",
+      "base": "repair",
+      "path": "actions",
+      "value": [],
+      "expect": "shape"
+    },
+    {
+      "id": "N08",
+      "caseName": "伪进度",
+      "base": "repair",
+      "path": "nodes.0.progress",
+      "value": 99,
+      "expect": "shape"
+    },
+    {
+      "id": "N09",
+      "caseName": "未知节点状态",
+      "base": "repair",
+      "path": "nodes.0.state",
+      "value": "done",
+      "expect": "shape"
+    },
+    {
+      "id": "N10",
+      "caseName": "擅开第三轮",
+      "base": "repair",
+      "path": "issues.0.round",
+      "value": 3,
+      "expect": "shape"
+    },
+    {
+      "id": "N11",
+      "caseName": "未知处理方",
+      "base": "repair",
+      "path": "run.next.by",
+      "value": "bot",
+      "expect": "shape"
+    },
+    {
+      "id": "N12",
+      "caseName": "调度器自执",
+      "base": "repair",
+      "path": "nodes.0.binding.client",
+      "value": "dsh",
+      "expect": "shape"
+    },
+    {
+      "id": "N13",
+      "caseName": "非法日历日期",
+      "base": "repair",
+      "path": "asOf",
+      "value": "2026-02-31T00:00:00Z",
+      "expect": "time"
+    },
+    {
+      "id": "N14",
+      "caseName": "实例重号",
+      "base": "repair",
+      "path": "nodes.1.id",
+      "value": "author",
+      "expect": "duplicate"
+    },
+    {
+      "id": "N15",
+      "caseName": "岗位不存在",
+      "base": "repair",
+      "path": "nodes.0.role",
+      "value": "R-601",
+      "expect": "role"
+    },
+    {
+      "id": "N16",
+      "caseName": "退给不存在的实例",
+      "base": "repair",
+      "path": "issues.0.owner",
+      "value": "otherNode",
+      "expect": "issue"
+    },
+    {
+      "id": "N17",
+      "caseName": "退给本次质询席",
+      "base": "repair",
+      "path": "issues.0.owner",
+      "value": "critic",
+      "expect": "issue"
+    },
+    {
+      "id": "N18",
+      "caseName": "原尝试改走新建",
+      "base": "repair",
+      "path": "nodes.0.attempt.sessionPolicy",
+      "value": "new",
+      "expect": "resume"
+    },
+    {
+      "id": "N19",
+      "caseName": "原绑定失证仍执行",
+      "base": "repair",
+      "path": "nodes.0.binding.continuity",
+      "value": "lost",
+      "expect": "resume"
+    },
+    {
+      "id": "N20",
+      "caseName": "向前继承隔离席",
+      "base": "delivered",
+      "path": "nodes.3.attempt.from",
+      "value": "critic",
+      "expect": "inherit"
+    },
+    {
+      "id": "N21",
+      "caseName": "首次独立核验未隔离",
+      "base": "delivered",
+      "path": "nodes.4.attempt.sessionPolicy",
+      "value": "new",
+      "expect": "isolated"
+    },
+    {
+      "id": "N22",
+      "caseName": "回执不符仍接受",
+      "base": "recheck",
+      "path": "nodes.0.attempt.receipt",
+      "value": "mismatch",
+      "expect": "receipt"
+    },
+    {
+      "id": "N23",
+      "caseName": "旧核验冒充同版",
+      "base": "delivered",
+      "path": "evidence.5.version",
+      "value": "v1",
+      "expect": "spec"
+    },
+    {
+      "id": "N24",
+      "caseName": "缺独立规格核验",
+      "base": "delivered",
+      "path": "nodes.4.state",
+      "value": "dependency",
+      "expect": "spec"
+    },
+    {
+      "id": "N25",
+      "caseName": "停写未证冒充暂停",
+      "base": "stopping",
+      "path": "run.state",
+      "value": "paused",
+      "expect": "pause"
+    },
+    {
+      "id": "N26",
+      "caseName": "未对账冒充已取消",
+      "base": "cancel",
+      "path": "run.state",
+      "value": "cancelled",
+      "expect": "terminal"
+    },
+    {
+      "id": "N27",
+      "caseName": "验收依据悬空",
+      "base": "partial",
+      "path": "acceptance.0.proofRef",
+      "value": "missing",
+      "expect": "acceptance"
+    },
+    {
+      "id": "N28",
+      "caseName": "仅部分验收判全部完成",
+      "base": "partial",
+      "path": "run.state",
+      "value": "completed",
+      "expect": "partial"
+    },
+    {
+      "id": "N29",
+      "caseName": "产物冒充恢复凭据",
+      "base": "resumed",
+      "path": "run.recovery.proofRef",
+      "value": "docA",
+      "expect": "recovery"
+    },
+    {
+      "id": "N30",
+      "caseName": "失证仍可派发",
+      "base": "lost",
+      "path": "run.dispatch",
+      "value": "open",
+      "expect": "freeze"
+    },
+    {
+      "id": "N31",
+      "caseName": "停写证明已失效",
+      "base": "paused",
+      "path": "evidence.1.state",
+      "value": "invalid",
+      "expect": "pause"
+    },
+    {
+      "id": "N32",
+      "caseName": "晚于快照时间",
+      "base": "repair",
+      "path": "nodes.1.updatedAt",
+      "value": "2026-02-03T00:00:00Z",
+      "expect": "time"
+    },
+    {
+      "id": "N33",
+      "caseName": "两实例共用尝试号",
+      "base": "repair",
+      "path": "nodes.0.attempt.id",
+      "value": "acritic1",
+      "expect": "duplicate"
+    },
+    {
+      "id": "N34",
+      "caseName": "两轮后继续自行处理",
+      "base": "escalated",
+      "path": "run.next.by",
+      "value": "owner",
+      "expect": "escalate"
+    },
+    {
+      "id": "N35",
+      "caseName": "同票需求定型复核引用旧版",
+      "base": "delivered",
+      "path": "nodes.1.version",
+      "value": "v1",
+      "expect": "spec"
+    },
+    {
+      "id": "N36",
+      "caseName": "拼另一票的核验",
+      "base": "delivered",
+      "path": "nodes.4.ticketRef",
+      "value": "unrelated",
+      "expect": "spec"
+    },
+    {
+      "id": "N37",
+      "caseName": "只诊断冒充完整修复",
+      "base": "diag",
+      "path": "run.state",
+      "value": "completed",
+      "expect": "diagnosis"
+    },
+    {
+      "id": "N38",
+      "caseName": "错误回到非原生产节点",
+      "base": "repair",
+      "path": "issues.0.owner",
+      "value": "checker",
+      "expect": "producer"
+    },
+    {
+      "id": "N39",
+      "caseName": "首次进入错误续接",
+      "base": "repair",
+      "path": "nodes.0.attempt.number",
+      "value": 1,
+      "expect": "resume"
+    },
+    {
+      "id": "N40",
+      "caseName": "分片位置重复却换节点号",
+      "base": "parallel",
+      "path": "nodes.1",
+      "value": {
+        "id": "frontB",
+        "ticketRef": "ticketA",
+        "flowRef": "f401_ticketA",
+        "flow": "F-401",
+        "flowRevision": "r1",
+        "step": "N30",
+        "shard": "main",
+        "role": "R-401",
+        "title": "前端实现 · 订单筛选",
+        "state": "running",
+        "updatedAt": "2026-01-10T01:03:00Z",
+        "binding": {
+          "policy": "client_default",
+          "client": "claude",
+          "qualification": "verified",
+          "continuity": "not_required",
+          "model": "Claude 示例",
+          "family": "Claude"
+        },
+        "version": "b1",
+        "attempt": {
+          "id": "dupActor",
+          "number": 1,
+          "state": "in_flight",
+          "sessionPolicy": "new",
+          "receipt": "none"
+        }
+      },
+      "expect": "identity"
+    },
+    {
+      "id": "N41",
+      "caseName": "业务影响缺判断证据",
+      "base": "effects",
+      "path": "run.impacts.0.phase",
+      "value": "verified",
+      "expect": "impact"
+    },
+    {
+      "id": "N42",
+      "caseName": "系统恢复不得替代业务残差核清",
+      "base": "effects",
+      "path": "run.impacts.0.proofRef",
+      "value": "channelOK",
+      "expect": "impact"
+    },
+    {
+      "id": "N43",
+      "caseName": "终点状态与交付冲突",
+      "base": "delivered",
+      "path": "run.state",
+      "value": "running",
+      "expect": "delivery"
+    }
+  ],
+  "sequences": [
+    {
+      "id": "S01",
+      "title": "正向完整交付",
+      "steps": [
+        "plan",
+        "wait",
+        "repair",
+        "recheck",
+        "shaped",
+        "delivered"
+      ],
+      "expect": [
+        "show",
+        "show",
+        "show",
+        "show",
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "核实失败冻结",
+      "steps": [
+        "wait",
+        "lost"
+      ],
+      "expect": [
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "迟到与重复",
+      "steps": [
+        "repair",
+        "wait",
+        "repair"
+      ],
+      "expect": [
+        "show",
+        "ignore",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "同版冲突后拒收旧推送",
+      "steps": [
+        "repair",
+        "conflict",
+        "delivered"
+      ],
+      "expect": [
+        "show",
+        "reload",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "撤权后旧回调",
+      "steps": [
+        "repair",
+        "revoke",
+        "delivered"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "当前读取拒绝",
+      "steps": [
+        "repair",
+        "deny",
+        "repair"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "断线重取与旧代次",
+      "steps": [
+        "repair",
+        "disconnect",
+        "wait",
+        "reopen",
+        "resumed",
+        "late"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "ignore",
+        "clear",
+        "show",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "跨域推送",
+      "steps": [
+        "repair",
+        "other"
+      ],
+      "expect": [
+        "show",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "换助手后清空",
+      "steps": [
+        "repair",
+        "switch",
+        "repair",
+        "other"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "ignore",
+        "show"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "部分验收不是完成",
+      "steps": [
+        "partial"
+      ],
+      "expect": [
+        "show"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "未知结果先对账",
+      "steps": [
+        "repair",
+        "pending"
+      ],
+      "expect": [
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "原人恢复非换人",
+      "steps": [
+        "repair",
+        "stopping",
+        "paused",
+        "resumed"
+      ],
+      "expect": [
+        "show",
+        "show",
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "取消不等于业务撤销",
+      "steps": [
+        "repair",
+        "stopping",
+        "cancel",
+        "cancelled"
+      ],
+      "expect": [
+        "show",
+        "show",
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "终态不得复活",
+      "steps": [
+        "delivered",
+        "revived"
+      ],
+      "expect": [
+        "show",
+        "reload"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "已授权为空",
+      "steps": [
+        "empty"
+      ],
+      "expect": [
+        "show"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "冷启动无权",
+      "steps": [
+        "deny"
+      ],
+      "expect": [
+        "clear"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "失去阅读能力",
+      "steps": [
+        "parallel",
+        "revoke",
+        "parallel"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "恢复后旧 Bot 请求晚到",
+      "steps": [
+        "repair",
+        "switch",
+        "other",
+        "lateDeny"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "show",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "两轮仍未解决",
+      "steps": [
+        "recheck",
+        "escalated"
+      ],
+      "expect": [
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "同代次跨对话",
+      "steps": [
+        "wait",
+        "mismatch"
+      ],
+      "expect": [
+        "show",
+        "reload"
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "已结尝试不可重开",
+      "steps": [
+        "wait",
+        "reopened"
+      ],
+      "expect": [
+        "show",
+        "reload"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "首帧与当前宿主选择不符",
+      "steps": [
+        "firstMismatch"
+      ],
+      "expect": [
+        "reload"
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "重开后旧响应不得覆盖",
+      "steps": [
+        "wait",
+        "disconnect",
+        "reopen",
+        "resumed",
+        "late"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "clear",
+        "show",
+        "ignore"
+      ]
+    },
+    {
+      "id": "S24",
+      "title": "同岗两项顺序颠倒仍不丢失",
+      "steps": [
+        "parallel",
+        "reversed"
+      ],
+      "expect": [
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S25",
+      "title": "历史终态只附证据",
+      "steps": [
+        "delivered",
+        "appendix"
+      ],
+      "expect": [
+        "show",
+        "show"
+      ]
+    },
+    {
+      "id": "S26",
+      "title": "当前权限收紧先清，再取数",
+      "steps": [
+        "wait",
+        "revoke",
+        "repair",
+        "reopen",
+        "resumed"
+      ],
+      "expect": [
+        "show",
+        "clear",
+        "ignore",
+        "clear",
+        "show"
+      ]
+    },
+    {
+      "id": "S27",
+      "title": "生产者模型变更",
+      "steps": [
+        "wait",
+        "changedModel"
+      ],
+      "expect": [
+        "show",
+        "reload"
+      ]
+    },
+    {
+      "id": "S28",
+      "title": "恢复不等于业务撤销",
+      "steps": [
+        "effects"
+      ],
+      "expect": [
+        "show"
+      ]
+    },
+    {
+      "id": "S29",
+      "title": "终态同名但替换版本",
+      "steps": [
+        "diag",
+        "changedResult"
+      ],
+      "expect": [
+        "show",
+        "reload"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "frame": "wait",
+      "role": "R-201",
+      "count": 1,
+      "badge": "hold",
+      "reason": "return_pending"
+    },
+    {
+      "frame": "lost",
+      "role": "R-201",
+      "count": 1,
+      "badge": "hold",
+      "reason": "binding_lost"
+    },
+    {
+      "frame": "repair",
+      "role": "R-201",
+      "count": 1,
+      "badge": "working",
+      "reason": "normal"
+    },
+    {
+      "frame": "recheck",
+      "role": "R-202",
+      "count": 1,
+      "badge": "hold",
+      "reason": "revalidate"
+    },
+    {
+      "frame": "shaped",
+      "role": "R-203",
+      "count": 1,
+      "badge": "waiting",
+      "reason": "normal"
+    },
+    {
+      "frame": "delivered",
+      "role": "R-501",
+      "count": 2,
+      "badge": "finished",
+      "reason": "finished"
+    },
+    {
+      "frame": "parallel",
+      "role": "R-401",
+      "count": 2,
+      "badge": "hold",
+      "reason": "dependency"
+    },
+    {
+      "frame": "partial",
+      "role": "R-501",
+      "count": 1,
+      "badge": "hold",
+      "reason": "dispute"
+    },
+    {
+      "frame": "stopping",
+      "role": "R-201",
+      "count": 1,
+      "badge": "hold",
+      "reason": "stop_pending"
+    },
+    {
+      "frame": "paused",
+      "role": "R-201",
+      "count": 1,
+      "badge": "hold",
+      "reason": "decision"
+    },
+    {
+      "frame": "resumed",
+      "role": "R-201",
+      "count": 1,
+      "badge": "working",
+      "reason": "normal"
+    },
+    {
+      "frame": "pending",
+      "role": "R-201",
+      "count": 1,
+      "badge": "hold",
+      "reason": "reconcile"
+    },
+    {
+      "frame": "diag",
+      "role": "R-403",
+      "count": 1,
+      "badge": "finished",
+      "reason": "finished"
+    },
+    {
+      "frame": "cancelled",
+      "role": "R-201",
+      "count": 1,
+      "badge": "closed",
+      "reason": "finished"
+    },
+    {
+      "frame": "escalated",
+      "role": "R-202",
+      "count": 1,
+      "badge": "hold",
+      "reason": "escalation"
+    }
+  ],
+  "sceneExample": {
+    "source": "repair",
+    "dashboard": {
+      "schemaVersion": "1.0",
+      "conversationId": "chatA",
+      "seq": 4,
+      "workspace": {
+        "id": "runA",
+        "name": "订单状态筛选"
+      },
+      "employees": [
+        {
+          "id": "R-201",
+          "name": "需求主笔",
+          "sceneActorId": "file-agent"
+        },
+        {
+          "id": "R-202",
+          "name": "独立质询",
+          "sceneActorId": "review-agent"
+        },
+        {
+          "id": "R-501",
+          "name": "独立核验",
+          "sceneActorId": "data-agent"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "author",
+          "title": "需求主笔 · 订单筛选",
+          "assigneeId": "R-201",
+          "status": "running",
+          "updatedAt": "2026-01-10T01:04:00Z"
+        },
+        {
+          "id": "critic",
+          "title": "独立质询 · 订单筛选",
+          "assigneeId": "R-202",
+          "status": "queued",
+          "updatedAt": "2026-01-10T01:02:00Z"
+        },
+        {
+          "id": "checker",
+          "title": "独立核验 · 订单筛选",
+          "assigneeId": "R-501",
+          "status": "queued",
+          "updatedAt": "2026-01-10T01:02:00Z"
+        }
+      ],
+      "events": []
+    },
+    "summary": {
+      "primary": "原主笔修订中 · 尝试 2",
+      "stage": "需求定型",
+      "next": "提交新版后由原质询人复核",
+      "issue": "Q1",
+      "round": 1
+    }
+  }
+}

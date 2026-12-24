@@ -1,0 +1,422 @@
+{
+  "note": "仅供复验的宿主原账摘录，不是下行对象。各帧是独立测试分支。attempts=[责任实例,该实例投递序号,实际策略]；proofs=[类型,产物修订,来源节点?,原尝试?]；independent=[本版作者,允许核验的岗位,步骤]；decisions=[条目,结论,用户决定已核实]。不含真实数据。",
+  "contexts": {
+    "A": {
+      "scope": {
+        "botRef": "botA",
+        "conversationRef": "chatA",
+        "runRef": "runA",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {
+        "aauthor1": [
+          "author",
+          1,
+          "new"
+        ],
+        "aauthor2": [
+          "author",
+          2,
+          "resume"
+        ],
+        "aauthor3": [
+          "author",
+          3,
+          "resume"
+        ],
+        "acritic1": [
+          "critic",
+          1,
+          "isolated"
+        ],
+        "acritic2": [
+          "critic",
+          2,
+          "resume"
+        ],
+        "acritic3": [
+          "critic",
+          3,
+          "resume"
+        ],
+        "achecker1": [
+          "checker",
+          1,
+          "isolated"
+        ],
+        "awriter1": [
+          "writer",
+          1,
+          "inherit"
+        ],
+        "averify1": [
+          "verify",
+          1,
+          "isolated"
+        ]
+      },
+      "proofs": {
+        "docA": [
+          "artifact",
+          "v1",
+          "author",
+          "aauthor1"
+        ],
+        "docB": [
+          "artifact",
+          "v2",
+          "author",
+          "aauthor2"
+        ],
+        "docC": [
+          "artifact",
+          "v3",
+          "author",
+          "aauthor3"
+        ],
+        "checkA": [
+          "independent",
+          "v1",
+          "critic",
+          "acritic1"
+        ],
+        "checkB": [
+          "independent",
+          "v2",
+          "checker",
+          "achecker1"
+        ],
+        "specDoc": [
+          "artifact",
+          "spec2",
+          "writer",
+          "awriter1"
+        ],
+        "specReview": [
+          "independent",
+          "spec2",
+          "verify",
+          "averify1"
+        ],
+        "specReceipt": [
+          "receipt",
+          "spec2",
+          "writer",
+          "awriter1"
+        ],
+        "stopA": [
+          "stop",
+          "v1",
+          "author",
+          "aauthor2"
+        ],
+        "recoverA": [
+          "recovery",
+          "v1"
+        ],
+        "impactA": [
+          "impact",
+          "v1"
+        ],
+        "appendix": [
+          "artifact",
+          "v1",
+          "author",
+          "aauthor1"
+        ]
+      },
+      "independent": {
+        "checkA": [
+          "author",
+          "R-202",
+          "N20"
+        ],
+        "checkB": [
+          "author",
+          "R-501",
+          "N30"
+        ],
+        "specReview": [
+          "writer",
+          "R-501",
+          "N20"
+        ]
+      },
+      "issues": {
+        "issueA": {
+          "owner": "author",
+          "base": "v1",
+          "versions": {
+            "1": "v2",
+            "2": "v3"
+          },
+          "sources": [
+            "node:critic"
+          ]
+        }
+      },
+      "recovery": {
+        "incident": "iA",
+        "stop": {
+          "id": "stopA",
+          "incident": "iA",
+          "time": "2026-01-10T01:06:00Z"
+        },
+        "verified": {
+          "id": "recoverA",
+          "incident": "iA",
+          "time": "2026-01-10T01:08:00Z"
+        },
+        "authorized": true,
+        "stoppedAttempt": "aauthor2",
+        "restartAttempt": "aauthor3",
+        "authorizedAt": "2026-01-10T01:07:00Z"
+      }
+    },
+    "B": {
+      "scope": {
+        "botRef": "botA",
+        "conversationRef": "chatA",
+        "runRef": "runB",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {
+        "afrontA1": [
+          "frontA",
+          1,
+          "new"
+        ]
+      },
+      "proofs": {}
+    },
+    "C": {
+      "scope": {
+        "botRef": "botA",
+        "conversationRef": "chatA",
+        "runRef": "runC",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {},
+      "proofs": {
+        "userA": [
+          "user",
+          "b2"
+        ],
+        "userB": [
+          "user",
+          "b2"
+        ]
+      },
+      "decisions": {
+        "userA": [
+          "acA",
+          "accepted",
+          true
+        ],
+        "userB": [
+          "acB",
+          "rejected",
+          true
+        ]
+      },
+      "issues": {
+        "issueB": {
+          "base": "b2",
+          "sources": [
+            "user"
+          ]
+        }
+      }
+    },
+    "D": {
+      "scope": {
+        "botRef": "botA",
+        "conversationRef": "chatA",
+        "runRef": "runD",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {
+        "adiag1": [
+          "diag",
+          1,
+          "new"
+        ]
+      },
+      "proofs": {
+        "diagNote": [
+          "artifact",
+          "d1",
+          "diag",
+          "adiag1"
+        ],
+        "diagR": [
+          "receipt",
+          "d1",
+          "diag",
+          "adiag1"
+        ]
+      }
+    },
+    "E": {
+      "scope": {
+        "botRef": "botA",
+        "conversationRef": "chatA",
+        "runRef": "runE",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {},
+      "proofs": {
+        "channelOK": [
+          "recovery",
+          "c1"
+        ]
+      }
+    },
+    "Other": {
+      "scope": {
+        "botRef": "botOther",
+        "conversationRef": "chatOther",
+        "runRef": "runOther",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {
+        "aauthor1": [
+          "author",
+          1,
+          "new"
+        ],
+        "aauthor2": [
+          "author",
+          2,
+          "resume"
+        ],
+        "acritic1": [
+          "critic",
+          1,
+          "isolated"
+        ]
+      },
+      "proofs": {
+        "docA": [
+          "artifact",
+          "v1",
+          "author",
+          "aauthor1"
+        ]
+      },
+      "issues": {
+        "issueA": {
+          "owner": "author",
+          "base": "v1",
+          "versions": {},
+          "sources": [
+            "node:critic"
+          ]
+        }
+      }
+    },
+    "B0": {
+      "scope": {
+        "botRef": "botA",
+        "conversationRef": "chatA",
+        "runRef": "runB",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {},
+      "proofs": {},
+      "zeroDispatch": [
+        "frontA"
+      ]
+    },
+    "C1": {
+      "scope": {
+        "botRef": "botA",
+        "conversationRef": "chatA",
+        "runRef": "runC",
+        "projectRef": "projectDemo",
+        "configRevision": "cfg3"
+      },
+      "attempts": {
+        "aFrontC1": [
+          "frontA",
+          1,
+          "new"
+        ]
+      },
+      "proofs": {
+        "userA": [
+          "user",
+          "b2"
+        ],
+        "userB": [
+          "user",
+          "b2"
+        ],
+        "prodC": [
+          "artifact",
+          "b2",
+          "frontA",
+          "aFrontC1"
+        ]
+      },
+      "decisions": {
+        "userA": [
+          "acA",
+          "accepted",
+          true
+        ],
+        "userB": [
+          "acB",
+          "rejected",
+          true
+        ]
+      },
+      "issues": {
+        "issueB": {
+          "base": "b2",
+          "owner": "frontA",
+          "sources": [
+            "user",
+            "node:inspect"
+          ]
+        }
+      }
+    }
+  },
+  "byExample": {
+    "A": "plan wait lost repair recheck shaped delivered stopping paused resumed pending cancel cancelled conflict escalated",
+    "B": "parallel firstAfterCheck",
+    "C": "partial unassigned",
+    "D": "diag",
+    "E": "effects",
+    "Other": "other",
+    "B0": "neverDispatched",
+    "C1": "assignedAwaitingAuth",
+    "A1": "customerAndSeat",
+    "A2": "multiClosed"
+  },
+  "inherit": {
+    "A1": {
+      "from": "A",
+      "sources": [
+        "node:critic",
+        "user"
+      ]
+    },
+    "A2": {
+      "from": "A",
+      "sources": [
+        "node:critic",
+        "node:checker",
+        "user"
+      ]
+    }
+  }
+}

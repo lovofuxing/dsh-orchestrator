@@ -1,0 +1,882 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DSH → Pix Office | Read-only view 1.0 draft 1",
+  "description": "One host-authorized display frame. No commands, secrets, raw client IDs or cross-conversation data. Semantic rules in the contract.",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/unavailable"
+    },
+    {
+      "$ref": "#/definitions/empty"
+    },
+    {
+      "$ref": "#/definitions/snapshot"
+    }
+  ],
+  "definitions": {
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+    },
+    "time": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "unavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "kind"
+      ],
+      "properties": {
+        "contract": {
+          "const": "dsh-office/1.0-draft.1"
+        },
+        "kind": {
+          "const": "unavailable"
+        }
+      }
+    },
+    "empty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "kind",
+        "epoch",
+        "seq",
+        "asOf"
+      ],
+      "properties": {
+        "contract": {
+          "const": "dsh-office/1.0-draft.1"
+        },
+        "kind": {
+          "const": "empty"
+        },
+        "epoch": {
+          "$ref": "#/definitions/ref"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "asOf": {
+          "$ref": "#/definitions/time"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "kind",
+        "epoch",
+        "seq",
+        "asOf",
+        "scope",
+        "run",
+        "roles",
+        "nodes",
+        "issues",
+        "evidence",
+        "acceptance",
+        "events"
+      ],
+      "properties": {
+        "contract": {
+          "const": "dsh-office/1.0-draft.1"
+        },
+        "kind": {
+          "const": "snapshot"
+        },
+        "epoch": {
+          "$ref": "#/definitions/ref"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "asOf": {
+          "$ref": "#/definitions/time"
+        },
+        "scope": {
+          "$ref": "#/definitions/scope"
+        },
+        "run": {
+          "$ref": "#/definitions/run"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/role"
+          },
+          "maxItems": 128,
+          "minItems": 0
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/node"
+          },
+          "maxItems": 400,
+          "minItems": 0
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/issue"
+          },
+          "maxItems": 400,
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/proof"
+          },
+          "maxItems": 600,
+          "minItems": 0
+        },
+        "acceptance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/criterion"
+          },
+          "maxItems": 200,
+          "minItems": 0
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/event"
+          },
+          "maxItems": 30,
+          "minItems": 0
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "botRef",
+        "botName",
+        "projectRef",
+        "projectName",
+        "conversationRef",
+        "runRef",
+        "configRevision"
+      ],
+      "properties": {
+        "botRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "botName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "projectRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "projectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "conversationRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "runRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "configRevision": {
+          "$ref": "#/definitions/ref"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "goal",
+        "target",
+        "planRevision",
+        "state",
+        "stage",
+        "dispatch",
+        "writers",
+        "effects",
+        "settlement",
+        "delivery",
+        "next"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "goal": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "feature",
+            "diagnosis",
+            "review",
+            "repair",
+            "release",
+            "rollback",
+            "other"
+          ]
+        },
+        "target": {
+          "$ref": "#/definitions/text"
+        },
+        "planRevision": {
+          "$ref": "#/definitions/ref"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "plan_pending",
+            "ready",
+            "running",
+            "waiting_user",
+            "waiting_auth",
+            "paused",
+            "blocked",
+            "cancelling",
+            "completed",
+            "diagnosed",
+            "reviewed",
+            "cancelled",
+            "terminated",
+            "rolled_back"
+          ]
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "dispatch": {
+          "type": "string",
+          "enum": [
+            "open",
+            "frozen",
+            "closed"
+          ]
+        },
+        "writers": {
+          "type": "string",
+          "enum": [
+            "active",
+            "stop_requested",
+            "stopped",
+            "none",
+            "unknown"
+          ]
+        },
+        "effects": {
+          "type": "string",
+          "enum": [
+            "clear",
+            "pending",
+            "unknown"
+          ]
+        },
+        "settlement": {
+          "type": "string",
+          "enum": [
+            "settled",
+            "pending",
+            "reconcile"
+          ]
+        },
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "not_due",
+            "pending",
+            "delivered",
+            "withheld"
+          ]
+        },
+        "version": {
+          "$ref": "#/definitions/ref"
+        },
+        "next": {
+          "$ref": "#/definitions/next"
+        },
+        "recovery": {
+          "$ref": "#/definitions/recovery"
+        },
+        "impacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/impact"
+          },
+          "maxItems": 30,
+          "minItems": 1
+        }
+      }
+    },
+    "next": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "reason",
+        "summary"
+      ],
+      "properties": {
+        "by": {
+          "type": "string",
+          "enum": [
+            "user",
+            "operator",
+            "owner",
+            "reviewer",
+            "system",
+            "none",
+            "unknown"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "decision",
+            "authorization",
+            "return_pending",
+            "binding_lost",
+            "dependency",
+            "stop_pending",
+            "reconcile",
+            "revalidate",
+            "escalation",
+            "dispute",
+            "risk",
+            "waiting",
+            "finished",
+            "unknown"
+          ]
+        },
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "impact": {
+          "$ref": "#/definitions/text"
+        },
+        "condition": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verifiedAt",
+        "proofRef"
+      ],
+      "properties": {
+        "verifiedAt": {
+          "$ref": "#/definitions/time"
+        },
+        "proofRef": {
+          "$ref": "#/definitions/ref"
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5,
+          "pattern": "^R-[0-9]{3}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ticketRef",
+        "flowRef",
+        "flow",
+        "flowRevision",
+        "step",
+        "shard",
+        "role",
+        "title",
+        "state",
+        "updatedAt",
+        "binding"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ref"
+        },
+        "ticketRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "flowRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "flow": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5,
+          "pattern": "^F-[0-9]{3}$"
+        },
+        "flowRevision": {
+          "$ref": "#/definitions/ref"
+        },
+        "step": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3,
+          "pattern": "^N[0-9]{2}$"
+        },
+        "shard": {
+          "$ref": "#/definitions/ref"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5,
+          "pattern": "^R-[0-9]{3}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "dependency",
+            "ready",
+            "running",
+            "receipt_pending",
+            "met",
+            "returned",
+            "recheck",
+            "invalidated",
+            "waiting_auth",
+            "blocked",
+            "skipped"
+          ]
+        },
+        "reason": {
+          "$ref": "#/definitions/text"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/time"
+        },
+        "version": {
+          "$ref": "#/definitions/ref"
+        },
+        "binding": {
+          "$ref": "#/definitions/binding"
+        },
+        "attempt": {
+          "$ref": "#/definitions/attempt"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "client",
+        "qualification",
+        "continuity"
+      ],
+      "properties": {
+        "policy": {
+          "type": "string",
+          "enum": [
+            "client_default",
+            "pinned"
+          ]
+        },
+        "client": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex",
+            "opencode",
+            "hidden"
+          ]
+        },
+        "qualification": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "detected",
+            "discovered",
+            "verified",
+            "unavailable"
+          ]
+        },
+        "continuity": {
+          "type": "string",
+          "enum": [
+            "not_required",
+            "pending",
+            "verified",
+            "lost"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "number",
+        "state",
+        "sessionPolicy",
+        "receipt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ref"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in_flight",
+            "settling",
+            "accepted",
+            "failed",
+            "stopped",
+            "invalidated"
+          ]
+        },
+        "sessionPolicy": {
+          "type": "string",
+          "enum": [
+            "new",
+            "isolated",
+            "inherit",
+            "resume"
+          ]
+        },
+        "from": {
+          "$ref": "#/definitions/ref"
+        },
+        "receipt": {
+          "type": "string",
+          "enum": [
+            "none",
+            "pending",
+            "matched",
+            "mismatch",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "owner",
+        "raisedBy",
+        "baseVersion",
+        "state",
+        "round",
+        "summary",
+        "condition"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ref"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "owner": {
+          "$ref": "#/definitions/ref"
+        },
+        "raisedBy": {
+          "$ref": "#/definitions/ref"
+        },
+        "baseVersion": {
+          "$ref": "#/definitions/ref"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "returned",
+            "repairing",
+            "rechecking",
+            "closed",
+            "reopened",
+            "disputed",
+            "escalated"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "candidateVersion": {
+          "$ref": "#/definitions/ref"
+        },
+        "condition": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "state",
+        "version",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ref"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "artifact",
+            "receipt",
+            "independent",
+            "user",
+            "stop",
+            "recovery",
+            "impact"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "valid",
+            "invalid",
+            "disputed",
+            "untested"
+          ]
+        },
+        "version": {
+          "$ref": "#/definitions/ref"
+        },
+        "sourceNode": {
+          "$ref": "#/definitions/ref"
+        },
+        "sourceAttempt": {
+          "$ref": "#/definitions/ref"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "linkRef": {
+          "$ref": "#/definitions/ref"
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "version",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ref"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "version": {
+          "$ref": "#/definitions/ref"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "disputed",
+            "not_applicable"
+          ]
+        },
+        "proofRef": {
+          "$ref": "#/definitions/ref"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "occurredAt",
+        "kind",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ref"
+        },
+        "occurredAt": {
+          "$ref": "#/definitions/time"
+        },
+        "nodeRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "attemptRef": {
+          "$ref": "#/definitions/ref"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "started",
+            "returned",
+            "resumed",
+            "submitted",
+            "checked",
+            "stop_requested",
+            "stopped",
+            "blocked",
+            "reconciled",
+            "recovered",
+            "delivered",
+            "decided"
+          ]
+        },
+        "summary": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "track",
+        "phase",
+        "summary",
+        "condition"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ref"
+        },
+        "track": {
+          "type": "string",
+          "enum": [
+            "business",
+            "rework",
+            "recovery"
+          ]
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "active",
+            "blocked",
+            "verified",
+            "unknown"
+          ]
+        },
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "condition": {
+          "$ref": "#/definitions/text"
+        },
+        "proofRef": {
+          "$ref": "#/definitions/ref"
+        }
+      }
+    }
+  }
+}

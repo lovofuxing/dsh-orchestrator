@@ -1,0 +1,13 @@
+{
+  "extends": "../pixoffice/tsconfig.app.json",
+  "compilerOptions": {
+    "strict": true,
+    "types": [],
+    "noEmit": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/dsh-office.tsbuildinfo"
+  },
+  "include": [
+    "./*.ts",
+    "../pixoffice/node_modules/vite/client.d.ts"
+  ]
+}

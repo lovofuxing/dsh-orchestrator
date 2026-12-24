@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="data:,">
+    <title>只读办公室 · DSH 本地联验</title>
+    <style>
+      body { margin:0 auto; max-width:1360px; background:#f2f5f2; padding:0 clamp(12px,3vw,42px) 40px; color:#244943; font:14px system-ui,sans-serif }
+      body > header, #checks { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+      body > header { border-bottom:1px solid #d7e2db; padding:16px 0 }
+      body > header strong { margin-right:auto; font-size:15px }
+      body > header span { font-size:12px; color:#5c6865 }
+      #checks :is(button,select) { color:#264a43; padding:6px 10px; border-radius:7px; background:white; border:1px solid #b2c9c0; font:13px system-ui; cursor:pointer }
+      #checks button:disabled { opacity:.5; cursor:default }
+    </style>
+  </head>
+  <body>
+    <header><strong>DSH Orchestrator　/　协作办公室</strong><span>本地合成数据 · 未连接真实会话</span><div id="checks"></div></header>
+    <main id="office"></main>
+    <script type="module" src="./fixture.ts"></script>
+  </body>
+</html>
