@@ -4,6 +4,18 @@
 
 **当前是开发预览，不是可以安装后自动派单的插件。** 已有可运行的离线契约检查和只读展示适配器。执行通道仍在验证，真实派单、自动返修和生产接入尚未开放。
 
+## 离线编排预览
+
+使用 Node.js 24.22.3 或兼容的 Node.js 24 版本，在项目根目录运行。以下测试直接加载 TypeScript 源文件，不需要安装依赖或配置模型：
+
+```sh
+node --test tests/preview/eligibility.test.mjs
+```
+
+[核心入口](./core/preview/index.ts)与[资格判定](./core/preview/eligibility.ts)使用合成输入，检查候选资格、绑定关系和阻断条件。预览结果不授予执行权限，也不会向真实客户端派单。
+
+[工具链检查](./scripts/check.sh)和上面的核心回归是两条不同的检查路径。工具链需要锁定的本地开发依赖；单独运行工具链不代表预览测试已执行。仓库附带的提交钩子仅适用于受控的工具链验证环境，默认不启用。
+
 ## 一个任务怎么走
 
 例如，开发者提交第一版，复核者发现问题 Q1。系统应把 Q1 退回原作者的原会话，拿到第二版后重新复核。若原会话失效，任务就暂停并说明原因，不会把返修交给另一个同名角色。
@@ -25,11 +37,12 @@ node 'docs/product/09-PixOffice-契约修订与主线最小补充/04-check.cjs'
 
 [展示适配器](./frontend/dsh-office/)只接收脱敏后的快照。前端测试和场景构建与上面的纯 Node.js 检查是两条不同路径。
 
-场景依赖 [Pix Office 固定版本](https://github.com/workbzw/pixoffice/tree/94ce6060ff640e9198f95518699c5f2ce3fcdb0b)。公开源码快照不附带上游仓库、场景图片或截图。已有完整开发工作区的读者可直接使用现有副本；否则请先自行确认素材使用权，再将该版本的文件树放在 `frontend/pixoffice/`，不要复制嵌套的 `.git`。没有这份依赖时仍可运行上面的离线检查。
+`frontend/pixoffice` 是 Git 子模块，固定到 [Pix Office `94ce6060`](https://github.com/workbzw/pixoffice/tree/94ce6060ff640e9198f95518699c5f2ce3fcdb0b)。初始化时由 Git 从原仓库取回该版本；本仓不复制上游文件。上游[软件许可证](https://github.com/workbzw/pixoffice/blob/94ce6060ff640e9198f95518699c5f2ce3fcdb0b/LICENSE)与[素材许可说明](https://github.com/workbzw/pixoffice/blob/94ce6060ff640e9198f95518699c5f2ce3fcdb0b/licenses/README.md)分别适用，图片的使用与再分发须另行确认。不初始化子模块也能运行上面的离线检查。
 
-使用 Node.js 24 和 npm。以下前两条只在首次准备依赖和资源时运行，会安装依赖并执行上游构建脚本。请先审阅脚本。
+使用 Node.js 24 和 npm。首次检出后先初始化固定版本，再安装依赖并生成本地资源。请先审阅上游脚本，不要用 `--remote` 跟随最新版。
 
 ```sh
+git submodule update --init --checkout --depth 1 -- frontend/pixoffice
 npm --prefix frontend/pixoffice ci
 npm --prefix frontend run prepare:pixoffice
 npm --prefix frontend run verify:upstream

@@ -1,0 +1,51 @@
+#!/bin/sh
+set -eu
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+[ -d node_modules ] && [ -x node_modules/.bin/biome ] && [ -x node_modules/.bin/tsc ] || {
+  echo "pre-commit: missing local Biome/TypeScript; offline dependencies must already be installed" >&2
+  exit 127
+}
+
+for path in \
+  package.json \
+  tsconfig.json \
+  biome.json \
+  scripts/dev.sh \
+  scripts/check.sh \
+  scripts/build.mjs \
+  .githooks/pre-commit \
+  tests/toolchain/fixture.ts \
+  tests/toolchain/unit.test.mjs \
+  tests/toolchain/integration.test.mjs
+do
+  entry=$(git ls-files --stage -- "$path")
+  case "$entry" in
+    100644\ *|100755\ *) ;;
+    *) echo "pre-commit: missing or non-regular staged entry: $path" >&2; exit 1 ;;
+  esac
+done
+
+umask 077
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/dsh-precommit.XXXXXX")
+cleanup() { rm -rf "$tmp"; }
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+# Export only the staged snapshot; the real index and worktree are never touched.
+git checkout-index --all --prefix="$tmp/"
+if [ -e "$tmp/node_modules" ] || [ -L "$tmp/node_modules" ]; then
+  echo "pre-commit: node_modules must not be staged" >&2
+  exit 1
+fi
+ln -s "$ROOT/node_modules" "$tmp/node_modules"
+mkdir -p "$tmp/home" "$tmp/npm-cache" "$tmp/npm-logs" "$tmp/tmp"
+
+echo "pre-commit: checking staged snapshot in an isolated temporary checkout."
+(
+  cd "$tmp"
+  HOME="$tmp/home" npm_config_cache="$tmp/npm-cache" npm_config_logs_dir="$tmp/npm-logs" \
+    npm_config_userconfig="$tmp/npmrc" npm_config_offline=true npm_config_update_notifier=false \
+    NO_UPDATE_NOTIFIER=1 TMPDIR="$tmp/tmp" sh scripts/check.sh
+)

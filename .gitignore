@@ -1,0 +1,14 @@
+# Local development and generated files
+node_modules/
+dist/
+dist-cases/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+/.scratch/
+/.agents/
+/.codegraph/
+/.openidea/

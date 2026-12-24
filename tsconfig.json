@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noEmitOnError": true,
+    "rootDir": "tests/toolchain",
+    "outDir": "dist/toolchain",
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["tests/toolchain/fixture.ts"]
+}
